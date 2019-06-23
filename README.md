@@ -1,3 +1,7 @@
+## Start
+
+Run `npm i` in root folder. To install node modules. (node 8+, npm required)
+
 ## Development
 
 Run `npm run dev`. Open index.html in your browser. The app will automatically reload if you change any of the source files.
