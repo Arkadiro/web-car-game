@@ -1,3 +1,5 @@
+import axios from "axios";
+
 const rivraddon = {
 
     enableAnalytics: () => {
@@ -5,24 +7,19 @@ const rivraddon = {
     },
 
     trackPbjsEvent: (data = 'click', index = 1) => {
-        const event = { eventType: data };
+        const event = JSON.stringify({ eventType: data });
         const url = 'https://jsonplaceholder.typicode.com/posts';
 
-        try {
-            fetch(url, { method: 'POST', body: JSON.stringify(event) })
-                .then(function (response) {
-                    return response.json();
-                })
-                .then(function (myJson) {
-                    console.log(JSON.stringify(myJson));
-                    console.log(event, index);
-                    return event;
-                });
-        }
-        catch (error) {
-            console.log('bad request');
-        }
+        const response = axios.post(url, { body: event })
+            .then(function (response) {
+                const data = response.data;
+                console.log(data.body);
+                //console.log(data.body, index);
+                return data.body;
+            })
+            .catch(error => console.log(error));
 
+        return response;
     }
 }
 

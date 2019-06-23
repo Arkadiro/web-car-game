@@ -4,6 +4,8 @@ const images = document.getElementsByTagName('img');
 const cards = document.getElementsByClassName('card__details');
 const inputs = document.getElementsByTagName('input');
 
+//TODO: -Improve code structure
+
 export default function () {
     window.onhashchange = () => {
         if (location.hash === '#1') { 

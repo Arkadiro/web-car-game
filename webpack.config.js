@@ -1,8 +1,9 @@
 const path = require('path');
 
-//TODO: -add prebid code challenge to npm to init it like prebid.js (commented code); 
+//TODO: -add prebid code challenge to npm to init it like prebid.js (commented code)
 //      -split main bundle to 240kb bundles
 //      -add lazy loading
+//      -add polyfills to make code unibrowser
 
 
 // const options = require('prebid.js/.babelrc.js');
