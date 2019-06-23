@@ -1,10 +1,10 @@
 const rivraddon = {
 
-    enableAnalytics: function () {
+    enableAnalytics: () => {
         console.log('SIMPLAEX CODE CHALLENGE LOG rivraddon analytics.enableAnalytics');
     },
 
-    trackPbjsEvent: function (data, index = 1) {
+    trackPbjsEvent: (data = 'click', index = 1) => {
         const event = { eventType: data };
         const url = 'https://jsonplaceholder.typicode.com/posts';
 
@@ -15,7 +15,8 @@ const rivraddon = {
                 })
                 .then(function (myJson) {
                     console.log(JSON.stringify(myJson));
-                    console.log(event, index)
+                    console.log(event, index);
+                    return event;
                 });
         }
         catch (error) {
