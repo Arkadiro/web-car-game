@@ -9,7 +9,7 @@ const inputs = document.getElementsByTagName('input');
 export default function () {
     window.onhashchange = () => {
         if (location.hash === '#1') { 
-            window.rivraddon.trackPbjsEvent('1-visited') 
+            window.rivraddon.trackPbjsEvent('1-visited');
           } 
     }
     if (buttons.length > 0) {
@@ -22,7 +22,7 @@ export default function () {
 
     if (links.length > 0) {
         Array.from(links).forEach((link, i) => {
-            link.addEventListener('click', function () {
+            link.addEventListener('click', () => {
                 window.rivraddon.trackPbjsEvent('link-click', i);
             })
         });
@@ -30,7 +30,7 @@ export default function () {
 
     if (images.length  > 0) {
         Array.from(images).forEach((image, i) => {
-            image.addEventListener('mouseover', function () {
+            image.addEventListener('mouseover', () => {
                 window.rivraddon.trackPbjsEvent('image-mouseover', i);
             })
         });
@@ -38,7 +38,7 @@ export default function () {
 
     if (cards.length  > 0) {
         Array.from(cards).forEach((card, i) => {
-            card.addEventListener('mouseover', function () {
+            card.addEventListener('mouseover', () => {
                 window.rivraddon.trackPbjsEvent('card-mouseover', i);
             })
         });
@@ -46,7 +46,7 @@ export default function () {
 
     if (inputs.length  > 0) {
         Array.from(inputs).forEach((input, i) => {
-            input.addEventListener('change', function () {
+            input.addEventListener('change', () => {
                 window.rivraddon.trackPbjsEvent('input-changed', i);
             })
         });

@@ -8,10 +8,13 @@ const rivraddon = {
 
     trackPbjsEvent: (data = 'click', index = 1) => {
         const event = JSON.stringify({ eventType: data });
-        const url = 'https://jsonplaceholder.typicode.com/posts';
+        const url = 'https://tracker.simplaex-code-challenge.com';
+
+        //TODO: uncomment to see http request working
+        //const url = 'https://jsonplaceholder.typicode.com/posts';
 
         const response = axios.post(url, { body: event })
-            .then(function (response) {
+            .then((response) => {
                 const data = response.data;
                 console.log(data.body);
                 //console.log(data.body, index);

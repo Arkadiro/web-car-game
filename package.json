@@ -1,14 +1,14 @@
 {
-  "name": "webpacksetup",
+  "name": "code-challenge",
   "version": "1.0.0",
-  "description": "",
+  "description": "code-challenge rivr 23.06.2019",
   "main": "index.js",
   "scripts": {
     "test": "jest --watchAll",
     "dev": "webpack -d --watch",
     "prod": "webpack -p"
   },
-  "author": "",
+  "author": "Arkadiro",
   "license": "ISC",
   "dependencies": {
     "axios": "^0.19.0"
