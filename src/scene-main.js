@@ -1,17 +1,43 @@
 import Phaser from 'phaser';
+import {middle, changeImageCenter} from './helpers';
 
 class SceneMain extends Phaser.Scene {
   constructor() {
-      super('SceneMain');
+    super('SceneMain');
+    this.position = 2;
   }
-  preload()
-  {
-    
+  preload() {
+    //this.load.image('face', 'assets/img/face.png');
+    this.load.spritesheet('char', 'assets/img/boy.png', {frameWidth: 120, frameHeight: 200});
   }
   create() {
-      console.log("Ready!");
+    //this.face = this.add.image(middle(this.game.config.width), middle(this.game.config.height), 'face');
+    //changeImageCenter(this.face);
+
+    this.char = this.add.sprite(middle(this.game.config.width), middle(this.game.config.height), 'char');
+    this.anims.create({
+      key: 'walk',
+      frames: this.anims.generateFrameNames('char'),
+      frameRate: 8,
+      repeat: -1
+    });
+    this.char.play('walk');
+
+    console.log(this);
   }
-  update() {}
+  update() {
+    if (this.char.x >= this.game.config.width) {
+      this.position = -2
+      this.char.setFlipX(180);
+      this.char.x = this.game.config.width -1;
+    }
+    if (this.char.x <= 0) {
+      this.position = 2;
+      this.char.resetFlip();
+      this.char.x = 0;
+    }
+    this.char.x+=this.position;
+  }
 }
 
 export default SceneMain;
