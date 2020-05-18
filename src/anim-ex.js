@@ -23,20 +23,34 @@ class SceneMain extends Phaser.Scene {
     });
     this.char.play('walk');
 
+    this.tweens.add({
+      targets: this.char,
+      duration: 1000,
+      x: this.game.config.width,
+      onComplete: this.onCompleteHandler.bind(this)
+    });
+
     console.log(this);
   }
   update() {
-    if (this.char.x >= this.game.config.width) {
-      this.position = -2
-      this.char.setFlipX(180);
-      this.char.x = this.game.config.width -1;
-    }
-    if (this.char.x <= 0) {
-      this.position = 2;
-      this.char.resetFlip();
-      this.char.x = 0;
-    }
-    this.char.x+=this.position;
+    // if (this.char.x >= this.game.config.width) {
+    //   this.position = -2
+    //   this.char.setFlipX(180);
+    //   this.char.x = this.game.config.width -1;
+    // }
+    // if (this.char.x <= 0) {
+    //   this.position = 2;
+    //   this.char.resetFlip();
+    //   this.char.x = 0;
+    // }
+    // this.char.x+=this.position;
+  }
+
+  onCompleteHandler(tween, targets) {
+    const char = targets[0];
+    this.position = -2
+    char.setFlipX(180);
+    char.x = this.game.config.width -1;
   }
 }
 
