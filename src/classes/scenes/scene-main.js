@@ -58,7 +58,8 @@ class SceneMain extends Phaser.Scene {
     onScene(this, EVENTS.BUTTON_PRESSED, this.stopGame, this);
 
     model.reset();
-    model.score = 0; // FIXME: похоже на отладочный остаток — счёт стартует со 100 (баг №2 из ревью)
+    model.reset();
+    model.score = 0; // эмит SCORE_UPDATED — счётбокс сразу показывает актуальный ноль
   }
 
   update() {
