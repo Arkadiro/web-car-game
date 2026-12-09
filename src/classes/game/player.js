@@ -4,7 +4,9 @@ import { EVENTS } from '../../constants';
 import { model } from '../../state/model';
 
 /**
- * Машина игрока: две полосы, переключение стрелками влево/вправо.
+ * Машина игрока: две полосы.
+ * Управление: стрелки влево/вправо на клавиатуре
+ * и тап по левой/правой половине экрана (тач/мышь).
  */
 export class Player {
   constructor(scene) {
@@ -12,6 +14,7 @@ export class Player {
     this.sprite = scene.add.sprite(LANE_RIGHT, GAME_HEIGHT * 0.9, 'cars');
 
     this.scene.input.keyboard.on('keydown', this.changeLanes, this);
+    this.scene.input.on('pointerdown', this.pointerDown, this);
   }
 
   changeLanes(e) {
@@ -19,11 +22,29 @@ export class Player {
       return;
     }
 
-    emitter.emit(EVENTS.PLAY_SOUND, 'whoosh');
     if (e.key === 'ArrowRight') {
-      this.sprite.x = LANE_RIGHT;
+      this.moveTo(LANE_RIGHT);
     } else if (e.key === 'ArrowLeft') {
-      this.sprite.x = LANE_LEFT;
+      this.moveTo(LANE_LEFT);
     }
+  }
+
+  pointerDown(pointer) {
+    if (model.gameOver) {
+      return;
+    }
+
+    // Тап по UI-элементу (кнопки звука, Stop) не должен менять полосу
+    const hit = this.scene.input.hitTestPointer(pointer);
+    if (hit && hit.length > 0) {
+      return;
+    }
+
+    this.moveTo(pointer.x < GAME_WIDTH / 2 ? LANE_LEFT : LANE_RIGHT);
+  }
+
+  moveTo(x) {
+    emitter.emit(EVENTS.PLAY_SOUND, 'whoosh');
+    this.sprite.x = x;
   }
 }

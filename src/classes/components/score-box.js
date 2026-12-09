@@ -22,6 +22,6 @@ export default class ScoreBox extends Phaser.GameObjects.Container {
   }
 
   scoreUpdated() {
-    this.text1.setText(+model.score); // FIXME: теряется префикс 'Score:' (баг №3 из ревью)
+    this.text1.setText('Score: ' + model.score);
   }
 }
