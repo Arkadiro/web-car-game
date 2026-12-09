@@ -9,7 +9,7 @@
     "build": "webpack --mode production"
   },
   "author": "Arkadiro",
-  "license": "ISC",
+  "license": "MIT",
   "engines": {
     "node": ">=20.10"
   },
