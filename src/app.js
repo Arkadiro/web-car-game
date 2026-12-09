@@ -7,9 +7,13 @@ import { GAME_WIDTH, GAME_HEIGHT } from './game-config';
 
 const config = {
   type: Phaser.AUTO,
+  parent: 'app',
+  scale: {
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH,
+  },
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
-  parent: 'app',
   scene: [SceneTitle, SceneMain, SceneOver]
 };
 
