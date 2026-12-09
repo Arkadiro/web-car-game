@@ -9,7 +9,7 @@ class SceneTitle extends Phaser.Scene {
   }
 
   preload() {
-    this.load.image('buttonS', 'assets/ui/buttons/2/1.png')
+    this.load.image('buttonS', 'assets/ui/buttons/2/3.png')
     this.load.image('title', 'assets/img/title.png');
   }
 
@@ -22,7 +22,7 @@ class SceneTitle extends Phaser.Scene {
 
     const btnStart = new FlatButton({ scene: this, key: 'buttonS', text: 'start', event: 'start_game' });
     btnStart.x = this.game.config.width / 2;
-    btnStart.y = this.game.config.height / 3 + 100;
+    btnStart.y = this.game.config.height / 2 + 100;
     
     emitter.on('start_game', this.startGame, this);
   }

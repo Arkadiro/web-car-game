@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "jest --watchAll",
-    "dev": "webpack-dev-server --hot && webpack -d",
-    "prod": "webpack -p"
+    "dev": "NODE_OPTIONS=--openssl-legacy-provider webpack-dev-server --hot",
+    "prod": "NODE_OPTIONS=--openssl-legacy-provider webpack -p"
   },
   "author": "Arkadiro",
   "license": "ISC",

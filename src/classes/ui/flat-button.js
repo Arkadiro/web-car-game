@@ -17,7 +17,7 @@ export default class FlatButton extends Phaser.GameObjects.Container {
 
         if (config.text) {
 
-            this.text1 = this.scene.add.text(0, 0, config.text, { color: 'black' });
+            this.text1 = this.scene.add.text(0, 0, config.text, { color: 'white' });
             this.text1.setOrigin(0.5, 0.5);
             this.add(this.text1);
         }
