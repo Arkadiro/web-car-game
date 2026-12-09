@@ -1,17 +1,48 @@
-## Start
+# Game Cars 🏁
 
-Run `npm i` in root folder. To install node modules. (node 8+, npm required)
+Вертикальная гоночная аркада на Phaser 3. Уворачивайся от полиции, конусов и барьеров!
 
-## Development
+## Требования
 
-Run `npm run dev`. Open index.html in your browser. The app will automatically reload if you change any of the source files.
-Open Index.html (live server / browser)
+- Node.js 18+
 
-## Production
+## Запуск (разработка)
 
-Run `npm run prod`. To build optimized js bundle file. File locates dist/bundle.js.
-Open Index.html (live server / browser)
+```bash
+npm install
+npm run dev
+```
 
-## Test
+Открой http://localhost:5500 — изменения в `src/` подхватываются автоматически (hot reload).
 
-Run `npm run test` to execute the unit tests via [JEST](https://jestjs.io/)
+## Прод-сборка
+
+```bash
+npm run build
+```
+
+Готовая игра лежит в `dist/` (bundle + ассеты) — открой через любой статический сервер, например:
+
+```bash
+python3 -m http.server 8080 --directory dist
+```
+
+## Управление
+
+- **← / →** — смена полосы
+
+## Структура
+
+```
+public/           ассеты и шаблон index.html (источники)
+src/
+  app.js          точка входа, конфиг Phaser
+  constants.js    имена событий (enum)
+  helpers.js      утилиты позиционирования
+  classes/
+    scenes/       SceneTitle → SceneMain → SceneOver
+    components/   ScoreBox
+    ui/           FlatButton, ToggleButton, SoundButtons
+    util/         MediaManager, Collision
+    model-controller/  Model + Controller (event-driven MVC)
+```

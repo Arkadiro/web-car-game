@@ -1,45 +1,53 @@
 const path = require('path');
 
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const CopyPlugin = require('copy-webpack-plugin');
 
-module.exports = {
+module.exports = (env, { mode = 'development' }) => ({
+  mode,
 
-  context: path.resolve(__dirname, 'src'),
-
-  entry: './app.js',
+  entry: './src/app.js',
 
   output: {
     filename: 'bundle.js',
-    path: path.resolve(__dirname, 'dist')
+    path: path.resolve(__dirname, 'dist'),
+    clean: true
   },
+
+  devtool: 'source-map',
+
+  // Phaser целиком весит несколько мегабайт — это норма для игры
+  performance: {
+    hints: false
+  },
+
+  cache: mode === 'development' ? { type: 'filesystem' } : false,
 
   devServer: {
-    contentBase: path.resolve(__dirname, 'dist'),
-    index: 'index.html',
-    port: 5500
-  },
-
-  module: {
-
-    rules: [
+    static: [
       {
-        test: /\.m?js$/,
-        exclude: /(node_modules)/,
-        use: {
-          loader: 'babel-loader',
-          options: {
-            presets: [
-              '@babel/preset-env',
-            ]
-          },
-          // options
-        }
-      },
-    ]
+        directory: path.resolve(__dirname, 'public')
+      }
+    ],
+    port: 5500,
+    hot: true
   },
 
   plugins: [
-    new HtmlWebpackPlugin()
+    new HtmlWebpackPlugin({
+      template: path.resolve(__dirname, 'public/index.html')
+    }),
+    new CopyPlugin({
+      patterns: [
+        {
+          from: path.resolve(__dirname, 'public'),
+          to: '.',
+          globOptions: {
+            // index.html генерирует HtmlWebpackPlugin
+            ignore: ['**/index.html']
+          }
+        }
+      ]
+    })
   ]
-
-}
+});
