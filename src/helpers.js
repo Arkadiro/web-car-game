@@ -1,36 +1,31 @@
-const changeImageCenter = (img) => img.setOrigin(0,0);
+import { GAME_WIDTH, GAME_HEIGHT } from './game-config';
 
 const middle = (obj) => {
-    obj.x = game.config.width / 2;
-    obj.y = game.config.height / 2;
+  obj.x = GAME_WIDTH / 2;
+  obj.y = GAME_HEIGHT / 2;
 };
 
 const scaleToGameWidth = (obj, per) => {
-    obj.displayWidth = game.config.width*per;
-    obj.scaleY = obj.scaleX;
+  obj.displayWidth = GAME_WIDTH * per;
+  obj.scaleY = obj.scaleX;
 };
 
 const center = (obj) => {
-    obj.x = game.config.width / 2;
+  obj.x = GAME_WIDTH / 2;
 };
+
+const changeImageCenter = (img) => img.setOrigin(0, 0);
 
 const checkExistence = (obj, title) => {
-    if(!obj) {
-        console.log('missing: '+title);
-    }
+  if (!obj) {
+    console.log('missing: ' + title);
+  }
 };
 
-const stopGame = (gameOver) => {
-    if (gameOver) {
-        return;
-    }
-}
-
 export {
-    middle,
-    center,
-    changeImageCenter,
-    scaleToGameWidth,
-    checkExistence,
-    stopGame
+  middle,
+  center,
+  changeImageCenter,
+  scaleToGameWidth,
+  checkExistence
 }

@@ -36,13 +36,15 @@ python3 -m http.server 8080 --directory dist
 ```
 public/           ассеты и шаблон index.html (источники)
 src/
-  app.js          точка входа, конфиг Phaser
-  constants.js    имена событий (enum)
+  app.js          точка входа: конфиг Phaser + Controller
+  game-config.js  геометрия игры (размеры экрана, полосы)
+  constants.js    имена событий (EVENTS)
   helpers.js      утилиты позиционирования
+  state/          event-bus (ширина событий), model, controller
   classes/
     scenes/       SceneTitle → SceneMain → SceneOver
+    game/         Road, Player, Obstacles (игровая логика)
     components/   ScoreBox
     ui/           FlatButton, ToggleButton, SoundButtons
     util/         MediaManager, Collision
-    model-controller/  Model + Controller (event-driven MVC)
 ```

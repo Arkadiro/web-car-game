@@ -1,17 +1,18 @@
 import Phaser from 'phaser';
-import { center } from '../../helpers';
-import { Road } from '../road';
+import { Road } from '../game/road';
+import { Player } from '../game/player';
+import { Obstacles } from '../game/obstacles';
 import ScoreBox from '../components/score-box';
 import FlatButton from '../ui/flat-button';
 import { MediaManager } from '../util/media-manager';
 import SoundButtons from '../ui/soundButtons';
-import Controller from '../model-controller/controller';
-import { Model } from '../model-controller/model';
+import { emitter, onScene } from '../../state/event-bus';
+import { EVENTS } from '../../constants';
+import { model } from '../../state/model';
 
 class SceneMain extends Phaser.Scene {
   constructor() {
     super('SceneMain');
-    this.position = 2;
   }
 
   preload() {
@@ -22,7 +23,7 @@ class SceneMain extends Phaser.Scene {
     this.load.image('police2', 'assets/img/police2.png');
     this.load.image('cone', 'assets/img/cone.png');
     this.load.image('barrier', 'assets/img/barrier.png');
-    this.load.image('button1', 'assets/ui/buttons/2/1.png')
+    this.load.image('button1', 'assets/ui/buttons/2/1.png');
 
     this.load.audio('cat', ['assets/audio/meow.mp3', 'assets/audio/meow.ogg']);
     this.load.audio('backgroundmsc', ['assets/audio/random-race.mp3', 'assets/audio/random-race.ogg']);
@@ -34,47 +35,51 @@ class SceneMain extends Phaser.Scene {
     this.load.image('sfxOn', 'assets/icons/sfx_on.png');
     this.load.image('musicOn', 'assets/icons/music_on.png');
     this.load.image('musicOff', 'assets/icons/music_off.png');
-
   }
 
   create() {
-
-    window.emitter = new Phaser.Events.EventEmitter();
-    window.model = new Model();
-    window.controller = new Controller();
-
     this.mediaManager = new MediaManager({ scene: this });
     this.mediaManager.setBackgroundMusic('backgroundmsc');
-    
-    const soundButtons = new SoundButtons({scene: this});
-  
 
-    this.road = new Road({ scene: this });
-    center(this.road);
-    this.road.makeLines();
+    this.soundButtons = new SoundButtons({ scene: this });
 
-    this.scoreB = new ScoreBox({ scene: this });
-    this.scoreB.x = 60;
-    this.scoreB.y = 100;
+    this.road = new Road(this);
+    this.player = new Player(this);
+    this.obstacles = new Obstacles(this, this.player);
 
-    this.flatButton = new FlatButton({ scene: this, key: 'button1', text: 'Stop', event: 'button_pressed', size: 'small' });
-    this.flatButton.x = 60;
-    this.flatButton.y = 150;
+    this.scoreBox = new ScoreBox({ scene: this });
+    this.scoreBox.x = 60;
+    this.scoreBox.y = 100;
 
-    emitter.on('button_pressed', this.stopGame, this);
+    this.stopButton = new FlatButton({ scene: this, key: 'button1', text: 'Stop', event: EVENTS.BUTTON_PRESSED, size: 'small' });
+    this.stopButton.x = 60;
+    this.stopButton.y = 150;
 
-    model.score = 100;
+    onScene(this, EVENTS.BUTTON_PRESSED, this.stopGame, this);
+
+    model.reset();
+    model.score = 100; // FIXME: похоже на отладочный остаток — счёт стартует со 100 (баг №2 из ревью)
   }
 
   update() {
+    if (model.gameOver) {
+      return;
+    }
     this.road.moveLines();
-    this.road.moveObject();
+    this.obstacles.move();
   }
 
+  /** Завершение игры по кнопке Stop. */
   stopGame() {
-    emitter.emit(enums.PLAY_SOUND, 'whoosh');
+    emitter.emit(EVENTS.PLAY_SOUND, 'whoosh');
     this.scene.start('SceneOver');
     this.mediaManager.stopMusic();
+  }
+
+  /** Завершение игры после столкновения. */
+  gameOver() {
+    this.mediaManager.stopMusic();
+    this.scene.start('SceneOver');
   }
 }
 

@@ -1,11 +1,11 @@
-export class Constants {
-    constructor() {
-        this.SET_SCORE = 'setScore';
-        this.UP_POINTS = 'upPoints';
-        this.SCORE_UPDATED = 'scoreUpdated';
-        this.PLAY_SOUND = 'playSound';
-        this.MUSIC_CHANGE = 'musicChanged';
-        this.TOGGLE_SOUND = 'toggleSound';
-        this.TOGGLE_MUSIC = 'toggleMusic';
-    }
-}
+export const EVENTS = Object.freeze({
+  SET_SCORE: 'setScore',
+  UP_POINTS: 'upPoints',
+  SCORE_UPDATED: 'scoreUpdated',
+  PLAY_SOUND: 'playSound',
+  MUSIC_CHANGED: 'musicChanged',
+  TOGGLE_SOUND: 'toggleSound',
+  TOGGLE_MUSIC: 'toggleMusic',
+  START_GAME: 'start_game',
+  BUTTON_PRESSED: 'button_pressed',
+});
