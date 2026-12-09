@@ -11,18 +11,25 @@ export class MediaManager {
     this.scene = config.scene;
     this.sounds = {};
     this.background = null;
+    this.backgroundKey = null;
 
     onScene(this.scene, EVENTS.PLAY_SOUND, this.playSound, this);
     onScene(this.scene, EVENTS.MUSIC_CHANGED, this.musicChanged, this);
   }
 
   musicChanged() {
+    if (!model.musicOn) {
+      this.stopMusic();
+      return;
+    }
+
+    // Лениво создаём фоновую музыку: её могло не быть,
+    // если на старте сцены музыка была выключена
+    if (!this.background && this.backgroundKey) {
+      this.background = this.scene.sound.add(this.backgroundKey, { volume: 0.5, loop: true });
+    }
     if (this.background) {
-      if (model.musicOn) {
-        this.background.play();
-      } else {
-        this.background.stop();
-      }
+      this.background.play();
     }
   }
 
@@ -37,6 +44,7 @@ export class MediaManager {
   }
 
   setBackgroundMusic(key) {
+    this.backgroundKey = key;
     if (model.musicOn) {
       this.background = this.scene.sound.add(key, { volume: 0.5, loop: true });
       this.background.play();
