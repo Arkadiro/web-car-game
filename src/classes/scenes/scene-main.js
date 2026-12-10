@@ -66,7 +66,8 @@ class SceneMain extends Phaser.Scene {
     if (model.gameOver) {
       return;
     }
-    this.road.moveLines();
+    const factor = model.speedFactor;
+    this.road.moveLines(factor);
     this.obstacles.move();
   }
 

@@ -1,6 +1,10 @@
 import { emitter } from './event-bus';
 import { EVENTS } from '../constants';
 
+// Прогрессия сложности: +5% к скорости за каждые 10 очков, потолок x1.8
+const SPEED_STEP = 0.05;
+const SPEED_MAX = 1.8;
+
 export class Model {
   constructor() {
     this._score = 0;
@@ -16,6 +20,11 @@ export class Model {
   reset() {
     this._score = 0;
     this.gameOver = false;
+  }
+
+  /** Множитель скорости игры — растёт со счётом. */
+  get speedFactor() {
+    return Math.min(1 + Math.floor(this._score / 10) * SPEED_STEP, SPEED_MAX);
   }
 
   set score(val) {

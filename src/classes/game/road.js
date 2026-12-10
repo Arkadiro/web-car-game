@@ -13,6 +13,7 @@ export class Road {
 
     this.lines = [];
     this.countLines = 0;
+    this.scrolled = 0;
     this.vSpace = V_SPACE;
 
     this.makeLines();
@@ -28,14 +29,21 @@ export class Road {
     }
   }
 
-  moveLines() {
+  /**
+   * Прокрутка разметки. factor — множитель скорости игры.
+   * Разметка движется ровно на один vSpace и возвращается на место —
+   * зацикленная иллюзия бесконечной дороги.
+   */
+  moveLines(factor = 1) {
+    const step = (this.vSpace / 20) * factor;
+
+    this.scrolled += step;
     this.lines.forEach((line) => {
-      line.y += this.vSpace / 20;
+      line.y += step;
     });
 
-    this.countLines++;
-    if (this.countLines === 20) {
-      this.countLines = 0;
+    if (this.scrolled >= this.vSpace) {
+      this.scrolled = 0;
       this.lines.forEach((line) => {
         line.y = line.startPosition;
       });

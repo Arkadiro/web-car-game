@@ -44,7 +44,31 @@ export class Player {
   }
 
   moveTo(x) {
+    if (this.sprite.x === x) {
+      return;
+    }
+
     emitter.emit(EVENTS.PLAY_SOUND, 'whoosh');
-    this.sprite.x = x;
+
+    // Прерываем текущий твин — переключение полос перенаправляется мгновенно
+    this.scene.tweens.killTweensOf(this.sprite);
+
+    const direction = x > this.sprite.x ? 1 : -1;
+
+    this.scene.tweens.add({
+      targets: this.sprite,
+      x: x,
+      duration: 180,
+      ease: 'Sine.easeInOut',
+    });
+
+    // Наклон корпуса в сторону движения
+    this.scene.tweens.add({
+      targets: this.sprite,
+      angle: direction * 10,
+      duration: 90,
+      ease: 'Sine.easeInOut',
+      yoyo: true,
+    });
   }
 }
