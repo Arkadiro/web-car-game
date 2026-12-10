@@ -1,4 +1,4 @@
-import { GAME_WIDTH, GAME_HEIGHT, LANE_LEFT, LANE_RIGHT, V_SPACE } from '../../game-config';
+import { GAME_HEIGHT, LANE_LEFT, LANE_RIGHT, V_SPACE } from '../../game-config';
 import { emitter } from '../../state/event-bus';
 import { EVENTS } from '../../constants';
 import { model } from '../../state/model';
@@ -25,10 +25,14 @@ const SPAWN_INTERVAL_START = 1800;
 const SPAWN_INTERVAL_MIN = 650;
 const SPAWN_INTERVAL_PER_POINT = 12;
 
+// Максимум препятствий на экране одновременно
+const MAX_OBSTACLES = 2;
+
 /**
- * Препятствия: очередь спавна по таймеру, движение вниз со скоростью,
- * растущей вместе со счётом, «окна» из пар препятствий,
- * столкновение с игроком и начисление очков.
+ * Препятствия: очередь спавна по таймеру (не более MAX_OBSTACLES
+ * на экране одновременно), движение вниз со скоростью, растущей
+ * вместе со счётом, «окна» из пар препятствий, столкновение
+ * с игроком и начисление очков.
  */
 export class Obstacles {
   constructor(scene, player) {
@@ -44,9 +48,13 @@ export class Obstacles {
       return;
     }
 
-    if (Math.random() < PAIR_CHANCE) {
+    // Пара требует два свободных слота; если место только под одно —
+    // деградируем до одиночного. Экран полон — пропускаем, но таймер ниже
+    // всё равно перепланируется, цепочка спавна не умирает.
+    const free = MAX_OBSTACLES - this.obstacles.length;
+    if (free >= 2 && Math.random() < PAIR_CHANCE) {
       this.spawnPair();
-    } else {
+    } else if (free >= 1) {
       this.spawnSingle();
     }
 
