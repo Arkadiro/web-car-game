@@ -38,6 +38,10 @@ class SceneMain extends Phaser.Scene {
   }
 
   create() {
+    // Сброс состояния партии ДО создания игровых объектов:
+    // spawn() в конструкторе Obstacles проверяет model.gameOver
+    model.reset();
+
     this.mediaManager = new MediaManager({ scene: this });
     this.mediaManager.setBackgroundMusic('backgroundmsc');
 
@@ -56,10 +60,6 @@ class SceneMain extends Phaser.Scene {
     this.stopButton.y = 150;
 
     onScene(this, EVENTS.BUTTON_PRESSED, this.stopGame, this);
-
-    model.reset();
-    model.reset();
-    model.score = 0; // эмит SCORE_UPDATED — счётбокс сразу показывает актуальный ноль
   }
 
   update() {
