@@ -1,68 +1,57 @@
-import { scaleToGameWidth } from "../../helpers";
+import Phaser from 'phaser';
+import { scaleToGameWidth } from '../../helpers';
+import { emitter } from '../../state/event-bus';
 
 export default class ToggleButton extends Phaser.GameObjects.Container {
-    constructor(config) {
-        super(config.scene);
-        this.scene = config.scene;
+  constructor(config) {
+    super(config.scene);
+    this.scene = config.scene;
 
-        this.back = this.scene.add.image(0, 0, config.backKey);
-        this.onIcon = this.scene.add.image(0, 0, config.onIcon);
-        this.offIcon = this.scene.add.image(0, 0, config.offIcon);
+    this.back = this.scene.add.image(0, 0, config.backKey);
+    this.onIcon = this.scene.add.image(0, 0, config.onIcon);
+    this.offIcon = this.scene.add.image(0, 0, config.offIcon);
 
-        scaleToGameWidth(this.back, .1);
-        scaleToGameWidth(this.onIcon, .05);
-        scaleToGameWidth(this.offIcon, .05);
+    scaleToGameWidth(this.back, 0.1);
+    scaleToGameWidth(this.onIcon, 0.05);
+    scaleToGameWidth(this.offIcon, 0.05);
 
-        this.add(this.back);
-        this.add(this.onIcon);
-        this.add(this.offIcon);
+    this.add(this.back);
+    this.add(this.onIcon);
+    this.add(this.offIcon);
 
-        if (!config.value) {
-            config.value = true;
-        }
+    this.value = config.value !== undefined ? config.value : true;
+    this.event = config.event;
 
-        this.value = config.value;
+    this.setVisualValue(this.value);
 
-        if (config.event) {
-            this.event = config.event;
-        }
+    this.back.setInteractive();
+    this.back.on('pointerdown', this.toggle, this);
 
-        this.setIcons();
-
-        this.back.setInteractive();
-        this.back.on('pointerdown', this.toggle, this);
-
-        if (config.x) {
-            this.x = config.x;
-        }
-
-        if (config.y) {
-            this.y = config.y;
-        }
-
-        this.setSize(this.back.displayWidth, this.back.displayHeight);
-        this.scene.add.existing(this);
+    if (config.x) {
+      this.x = config.x;
     }
 
-    toggle() {
-        this.value = !this.value;
-        this.setIcons();
-
-        model.soundOn = !model.soundOn;
-
-        if (this.event) {
-            emitter.emit(this.event, this.value);
-        };
-
+    if (config.y) {
+      this.y = config.y;
     }
 
-    setIcons() {
-        if (this.value) {
-            this.onIcon.visible = true;
-            this.offIcon.visible = false;
-        } else {
-            this.onIcon.visible = false;
-            this.offIcon.visible = true;
-        }
+    this.setSize(this.back.displayWidth, this.back.displayHeight);
+    this.scene.add.existing(this);
+  }
+
+  toggle() {
+    this.setVisualValue(!this.value);
+
+    // Кнопка только сообщает о переключении; модель обновит Controller.
+    if (this.event) {
+      emitter.emit(this.event, this.value);
     }
+  }
+
+  /** Обновляет только иконки, без побочных эффектов. */
+  setVisualValue(value) {
+    this.value = value;
+    this.onIcon.visible = value;
+    this.offIcon.visible = !value;
+  }
 }
